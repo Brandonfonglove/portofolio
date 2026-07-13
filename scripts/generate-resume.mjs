@@ -139,51 +139,137 @@ function body(text) {
   });
 }
 
-function skillProgressBar(name, level) {
-  const blocks = 10;
-  const filled = Math.round(level / 10);
-  const noBorder = {
+const COLOR_SKY_TRACK = "E0F2FE";
+const COLOR_SKY_CARD_BG = "F0F9FF";
+const COLOR_SKY_CARD_BORDER = "BAE6FD";
+const COLOR_SKY_FILL = "38BDF8";
+
+function noBorder() {
+  return {
     top: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
     bottom: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
     left: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
     right: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
   };
+}
 
-  const barCells = Array.from({ length: blocks }, (_, i) =>
-    new TableCell({
-      width: { size: 10, type: WidthType.PERCENTAGE },
-      shading: { fill: i < filled ? COLOR_SKY : COLOR_SKY_LIGHT },
-      borders: noBorder,
-      margins: { top: 30, bottom: 30, left: 20, right: 20 },
-      children: [
-        new Paragraph({
-          spacing: { before: 0, after: 0 },
-          children: [new TextRun({ text: " ", size: 8 })],
-        }),
-      ],
-    })
-  );
+function pillBorder(color = COLOR_SKY_CARD_BORDER) {
+  return {
+    top: { style: BorderStyle.SINGLE, size: 6, color },
+    bottom: { style: BorderStyle.SINGLE, size: 6, color },
+    left: { style: BorderStyle.SINGLE, size: 6, color },
+    right: { style: BorderStyle.SINGLE, size: 6, color },
+  };
+}
+
+function spacerParagraph(size = 6) {
+  return new Paragraph({
+    spacing: { before: 0, after: 0 },
+    children: [new TextRun({ text: " ", size })],
+  });
+}
+
+function skillProgressBar(name, level) {
+  const fillWidth = Math.min(Math.max(level, 6), 94);
+  const remainWidth = 100 - fillWidth;
+  const cardBorders = pillBorder();
+  const trackBorders = pillBorder(COLOR_SKY_MID);
+
+  const progressTrack = new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    borders: trackBorders,
+    rows: [
+      new TableRow({
+        children: [
+          new TableCell({
+            width: { size: fillWidth, type: WidthType.PERCENTAGE },
+            shading: { fill: COLOR_SKY_FILL },
+            borders: noBorder(),
+            margins: { top: 55, bottom: 55, left: 0, right: 0 },
+            children: [spacerParagraph()],
+          }),
+          new TableCell({
+            width: { size: remainWidth, type: WidthType.PERCENTAGE },
+            shading: { fill: COLOR_SKY_TRACK },
+            borders: noBorder(),
+            margins: { top: 55, bottom: 55, left: 0, right: 0 },
+            children: [spacerParagraph()],
+          }),
+        ],
+      }),
+    ],
+  });
 
   return [
-    new Paragraph({
-      spacing: { before: 120, after: 40 },
-      tabStops: [{ type: TabStopType.RIGHT, position: TabStopPosition.MAX }],
-      children: [
-        new TextRun({ text: name, bold: true, size: 20, font: FONT, color: COLOR_TEXT }),
-        new TextRun({ text: "\t", size: 20 }),
-        new TextRun({
-          text: `${level}%`,
-          size: 18,
-          font: FONT,
-          color: COLOR_SKY,
-          bold: true,
-        }),
-      ],
-    }),
+    new Paragraph({ spacing: { before: 140, after: 0 }, children: [] }),
     new Table({
       width: { size: 100, type: WidthType.PERCENTAGE },
-      borders: noBorder,
-      rows: [new TableRow({ children: barCells })],
+      borders: {
+        top: cardBorders.top,
+        bottom: cardBorders.bottom,
+        left: cardBorders.left,
+        right: cardBorders.right,
+        insideHorizontal: noBorder().top,
+        insideVertical: noBorder().top,
+      },
+      rows: [
+        new TableRow({
+          children: [
+            new TableCell({
+              width: { size: 72, type: WidthType.PERCENTAGE },
+              shading: { fill: COLOR_SKY_CARD_BG },
+              borders: noBorder(),
+              margins: { top: 100, bottom: 60, left: 140, right: 60 },
+              children: [
+                new Paragraph({
+                  spacing: { before: 0, after: 0 },
+                  children: [
+                    new TextRun({
+                      text: name,
+                      bold: true,
+                      size: 20,
+                      font: FONT,
+                      color: COLOR_TEXT,
+                    }),
+                  ],
+                }),
+              ],
+            }),
+            new TableCell({
+              width: { size: 28, type: WidthType.PERCENTAGE },
+              shading: { fill: COLOR_SKY_TRACK },
+              borders: trackBorders,
+              margins: { top: 70, bottom: 70, left: 120, right: 120 },
+              children: [
+                new Paragraph({
+                  alignment: AlignmentType.CENTER,
+                  spacing: { before: 0, after: 0 },
+                  children: [
+                    new TextRun({
+                      text: `${level}%`,
+                      size: 17,
+                      font: FONT,
+                      color: COLOR_SKY,
+                      bold: true,
+                    }),
+                  ],
+                }),
+              ],
+            }),
+          ],
+        }),
+        new TableRow({
+          children: [
+            new TableCell({
+              columnSpan: 2,
+              shading: { fill: COLOR_SKY_CARD_BG },
+              borders: noBorder(),
+              margins: { top: 0, bottom: 120, left: 140, right: 140 },
+              children: [progressTrack],
+            }),
+          ],
+        }),
+      ],
     }),
   ];
 }
