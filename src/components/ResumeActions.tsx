@@ -4,65 +4,10 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, Download, ExternalLink } from "lucide-react";
 import { personalInfo } from "@/data/portfolio";
+import { downloadResumePdf } from "@/lib/downloadResumePdf";
 
 interface ResumeActionsProps {
   variant?: "bar" | "inline";
-}
-
-function prepareResumeClone(clonedDoc: Document) {
-  const cloned = clonedDoc.getElementById("resume-content");
-  if (!cloned) return;
-
-  cloned.classList.remove("glass");
-  cloned.style.background = "#111118";
-  cloned.style.backdropFilter = "none";
-
-  cloned.querySelectorAll<HTMLElement>("*").forEach((el) => {
-    el.style.backdropFilter = "none";
-    el.style.boxShadow = "none";
-  });
-}
-
-async function downloadResumePdf(element: HTMLElement, filename: string) {
-  const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
-    import("html2canvas-pro"),
-    import("jspdf"),
-  ]);
-
-  const canvas = await html2canvas(element, {
-    scale: 2,
-    useCORS: true,
-    backgroundColor: "#0a0a0f",
-    onclone: prepareResumeClone,
-  });
-
-  const imgData = canvas.toDataURL("image/jpeg", 0.98);
-  const pdf = new jsPDF({
-    unit: "in",
-    format: "letter",
-    orientation: "portrait",
-  });
-
-  const pageWidth = pdf.internal.pageSize.getWidth();
-  const pageHeight = pdf.internal.pageSize.getHeight();
-  const margin = 0.4;
-  const contentWidth = pageWidth - margin * 2;
-  const imgHeight = (canvas.height * contentWidth) / canvas.width;
-
-  let heightLeft = imgHeight;
-  let position = margin;
-
-  pdf.addImage(imgData, "JPEG", margin, position, contentWidth, imgHeight);
-  heightLeft -= pageHeight - margin * 2;
-
-  while (heightLeft > 0) {
-    position = margin - (imgHeight - heightLeft);
-    pdf.addPage();
-    pdf.addImage(imgData, "JPEG", margin, position, contentWidth, imgHeight);
-    heightLeft -= pageHeight - margin * 2;
-  }
-
-  pdf.save(filename);
 }
 
 export default function ResumeActions({ variant = "inline" }: ResumeActionsProps) {

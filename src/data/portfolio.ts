@@ -1,11 +1,13 @@
+import contact from "./contact.json";
+
 export const personalInfo = {
   name: "Brandon Fong",
   title: "Senior Software Engineer",
   tagline:
     "Building scalable software for fleet operations, integrations, and complex physical operations.",
   email: "",
-  phone: "+13475499826",
-  phoneDisplay: "(347) 549-9826",
+  phone: contact.phone,
+  phoneDisplay: contact.phoneDisplay,
   location: "Philadelphia, PA",
   github: "https://github.com/Brandonfonglove",
   githubDisplay: "github.com/Brandonfonglove",
@@ -20,6 +22,7 @@ export const personalInfo = {
     specialization: "Software Engineering",
     focus: "MERN Stack, Web Development, AI",
   },
+  footerTagline: "MERN Stack · Next.js · TypeScript · Web Development · AI",
   resumeUrl: "/resume",
   resumeDownloadUrl: "/Brandon_Fong_Resume.pdf",
   resumeFileName: "Brandon_Fong_Resume.pdf",

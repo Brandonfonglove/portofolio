@@ -44,13 +44,6 @@ export default function Header() {
           ))}
         </ul>
 
-        <a
-          href="#contact"
-          className="hidden rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition-all hover:scale-105 hover:shadow-lg hover:shadow-primary/25 md:inline-block"
-        >
-          Get in Touch
-        </a>
-
         <button
           type="button"
           className="text-foreground md:hidden"
@@ -75,15 +68,6 @@ export default function Header() {
                 </a>
               </li>
             ))}
-            <li className="pt-2">
-              <a
-                href="#contact"
-                className="block rounded-full bg-primary px-4 py-3 text-center text-sm font-medium text-primary-foreground"
-                onClick={() => setIsOpen(false)}
-              >
-                Get in Touch
-              </a>
-            </li>
           </ul>
         </div>
       )}

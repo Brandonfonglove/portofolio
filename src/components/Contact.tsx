@@ -64,12 +64,7 @@ export default function Contact() {
             <ul className="space-y-4">
               <li className="flex items-center gap-3 text-muted-foreground">
                 <Phone size={18} className="text-primary" />
-                <a
-                  href={`tel:${personalInfo.phone}`}
-                  className="text-sky-400 underline decoration-sky-500/40 underline-offset-4 transition-colors hover:text-sky-300"
-                >
-                  {personalInfo.phoneDisplay}
-                </a>
+                <span>{personalInfo.phoneDisplay}</span>
               </li>
               <li className="flex items-center gap-3 text-muted-foreground">
                 <MessageCircle size={18} className="text-primary" />

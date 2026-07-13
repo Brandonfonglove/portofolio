@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, Github, Linkedin, Mail, Phone } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
 import { personalInfo } from "@/data/portfolio";
 
 export default function Hero() {
@@ -58,15 +58,6 @@ export default function Hero() {
             >
               <Linkedin size={20} />
             </a>
-            {personalInfo.phone ? (
-              <a
-                href={`tel:${personalInfo.phone}`}
-                className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                aria-label="Phone"
-              >
-                <Phone size={20} />
-              </a>
-            ) : null}
             {personalInfo.email ? (
               <a
                 href={`mailto:${personalInfo.email}`}

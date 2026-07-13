@@ -19,6 +19,9 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const contact = JSON.parse(
+  fs.readFileSync(path.join(__dirname, "..", "src", "data", "contact.json"), "utf8")
+);
 const rootOutput = path.join(__dirname, "..", "Brandon_Fong_Resume.doc");
 const publicOutput = path.join(__dirname, "..", "public", "Brandon_Fong_Resume.doc");
 
@@ -359,7 +362,7 @@ function contactHeader() {
                     color: COLOR_LIGHT,
                   }),
                   new TextRun({
-                    text: "(347) 549-9826",
+                    text: contact.phoneDisplay,
                     size: 18,
                     font: FONT,
                     color: COLOR_LIGHT,
