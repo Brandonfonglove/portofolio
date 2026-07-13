@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0a0a0f;
+  --foreground: #f4f4f5;
+  --primary: #6366f1;
+  --primary-foreground: #ffffff;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: #22d3ee;
+  --accent-foreground: #0a0a0f;
+  --card: #111118;
+  --card-foreground: #f4f4f5;
+  --border: #27272a;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--background);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  min-height: 100%;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.4);
+  color: #fff;
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent;
+  }
+
+  .glass {
+    border: 1px solid rgb(39 39 42 / 0.5);
+    background: rgb(17 17 24 / 0.6);
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+  }
+
+  .site-header {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .section-padding {
+    @apply px-6 py-20 md:px-12 lg:px-24 lg:py-28;
+  }
+}
+
+.resume-content {
+  color: var(--foreground);
+  line-height: 1.6;
+}
+
+.resume-content p {
+  margin-bottom: 0.75rem;
+}
+
+.resume-content strong {
+  font-weight: 600;
+}
+
+.resume-content ul {
+  margin: 0.5rem 0 1rem 1.25rem;
+  list-style-type: disc;
+}
+
+.resume-content li {
+  margin-bottom: 0.35rem;
+  color: var(--muted-foreground);
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.gradient-bg {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.15) 0%,
+    rgba(34, 211, 238, 0.08) 50%,
+    rgba(99, 102, 241, 0.1) 100%
+  );
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
